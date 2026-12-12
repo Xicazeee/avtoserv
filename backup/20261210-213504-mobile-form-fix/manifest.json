@@ -1,0 +1,17 @@
+﻿{
+    "created_at":  "2026-12-10T18:35:04.3315388Z",
+    "task_label":  "mobile-form-fix",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-213504-mobile-form-fix",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-213504-mobile-form-fix\\files\\index.html",
+                      "type":  "file",
+                      "existed_before":  true,
+                      "size_bytes":  50191,
+                      "sha256":  "CCD74F174255FF2974EB6B2EBC32181DC0AE61A43BA522AB5443D2408189B455"
+                  }
+              ]
+}

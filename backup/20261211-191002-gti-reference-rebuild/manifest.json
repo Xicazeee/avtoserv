@@ -1,0 +1,17 @@
+﻿{
+    "created_at":  "2026-12-11T16:10:02.5578056Z",
+    "task_label":  "gti-reference-rebuild",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261211-191002-gti-reference-rebuild",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261211-191002-gti-reference-rebuild\\files\\index.html",
+                      "type":  "file",
+                      "existed_before":  true,
+                      "size_bytes":  46046,
+                      "sha256":  "CC9C84794584B55EFAE9B3B3FA55875FC925D9B4AA5F326512D8C52F41AEAA26"
+                  }
+              ]
+}

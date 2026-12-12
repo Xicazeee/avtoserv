@@ -1,0 +1,17 @@
+﻿{
+    "created_at":  "2026-12-10T18:05:07.2858208Z",
+    "task_label":  "dash-cleanup",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-210507-dash-cleanup",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-210507-dash-cleanup\\files\\index.html",
+                      "type":  "file",
+                      "existed_before":  true,
+                      "size_bytes":  48414,
+                      "sha256":  "D6FB3AEC2A0F8911DF3AFF4A681433612343CDCC24B432F86A348A4573D32816"
+                  }
+              ]
+}

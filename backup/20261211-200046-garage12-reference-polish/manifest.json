@@ -1,0 +1,17 @@
+﻿{
+    "created_at":  "2026-12-11T17:00:47Z",
+    "task_label":  "garage12-reference-polish",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261211-200046-garage12-reference-polish",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261211-200046-garage12-reference-polish\\files\\D\\projects\\portfolio\\avtoserv\\index.html",
+                      "type":  "file",
+                      "existed_before":  true,
+                      "size_bytes":  54584,
+                      "sha256":  "bceea133d67541a339bd7cf2b9f2b80fb995a91a3113eb041a5e7d68ab037a4c"
+                  }
+              ]
+}

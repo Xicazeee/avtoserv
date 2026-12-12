@@ -1,0 +1,17 @@
+﻿{
+    "created_at":  "2026-12-10T18:25:13.0815540Z",
+    "task_label":  "aux-fixes",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-212512-aux-fixes",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-212512-aux-fixes\\files\\index.html",
+                      "type":  "file",
+                      "existed_before":  true,
+                      "size_bytes":  49814,
+                      "sha256":  "311FCCBF920B96B8DA5653DF20A2075158C0E21E71188026A7ABF1DE996C50E5"
+                  }
+              ]
+}

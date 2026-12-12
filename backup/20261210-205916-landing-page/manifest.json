@@ -1,0 +1,19 @@
+﻿{
+    "created_at":  "2026-12-10T17:59:16.1020032Z",
+    "task_label":  "landing-page",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261210-205916-landing-page",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  null,
+                      "type":  "file",
+                      "existed_before":  false,
+                      "size_bytes":  null,
+                      "sha256":  null,
+                      "created_size_bytes":  48414,
+                      "created_sha256":  "D6FB3AEC2A0F8911DF3AFF4A681433612343CDCC24B432F86A348A4573D32816"
+                  }
+              ]
+}

@@ -1,0 +1,17 @@
+﻿{
+    "created_at":  "2026-12-11T17:28:24Z",
+    "task_label":  "light-topbar",
+    "project_root":  "D:\\projects\\portfolio\\avtoserv",
+    "backup_root":  "D:\\projects\\portfolio\\avtoserv\\backup",
+    "backup_dir":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261211-202824-light-topbar",
+    "items":  [
+                  {
+                      "original_path":  "D:\\projects\\portfolio\\avtoserv\\index.html",
+                      "backup_path":  "D:\\projects\\portfolio\\avtoserv\\backup\\20261211-202824-light-topbar\\files\\D\\projects\\portfolio\\avtoserv\\index.html",
+                      "type":  "file",
+                      "existed_before":  true,
+                      "size_bytes":  53112,
+                      "sha256":  "0caa6f4338c94ae9e7b8795b466ac2f04f1f1830a7a4b1e747667dd1167a37a4"
+                  }
+              ]
+}

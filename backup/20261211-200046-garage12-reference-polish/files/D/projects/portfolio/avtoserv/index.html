@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="description" content="ГАРАЖ 12 - независимый автосервис в Москве. Бесплатная компьютерная диагностика при ремонте от 5 000 ₽. Смета до начала работ, гарантия до 24 месяцев.">
+<title>ГАРАЖ 12 - автосервис | Бесплатная диагностика при ремонте от 5 000 ₽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --paper:#F5F6F8;
+    --paper2:#ECEEF2;
+    --card:#FFFFFF;
+    --ink:#111316;
+    --ink2:#43474F;
+    --ink3:#646973;
+    --line:#1113161A;
+    --line2:#11131633;
+    --red:#E5262B;
+    --red-h:#C91C21;
+    --red2:#FF4A3D;
+    --redbg:#E5262B14;
+    --dark:#111214;
+    --dark2:#1B1D21;
+    --dline:#FFFFFF1F;
+    --ok:#1F9D55;
+    --display:"Oswald","Onest",system-ui,sans-serif;
+    --sans:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    --maxw:1280px;
+    --gut:clamp(16px,3vw,32px);
+    --r:18px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none!important}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  ::selection{background:var(--red);color:#fff}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  h1,h2,h3,h4,p,figure,blockquote,dl{margin:0}
+  .wrap{width:min(100% - (var(--gut)*2),var(--maxw));margin-inline:auto}
+  section[id],#lead{scroll-margin-top:96px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--dark);color:#fff;padding:10px 16px;border-radius:0 0 var(--r) 0;z-index:100}
+  .skip:focus{left:0}
+  .grid-paper{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-position:-1px -1px;background-size:32px 32px}
+  .label{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .label b{color:var(--red);font-weight:700}
+  .status{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #1F9D5529;animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.45}}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:600;white-space:normal;text-align:center;transition:background .2s ease-out,transform .2s ease-out,box-shadow .2s ease-out}
+  .btn:hover{background:var(--red-h);transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.6;cursor:default;transform:none}
+  .btn svg,.btn .arrow{flex:none;transition:transform .2s ease-out}
+  .btn:hover .arrow{transform:translateX(3px)}
+  .btn--ink{background:var(--dark)}
+  .btn--ink:hover{background:#000}
+  .btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line2);font-size:15px;height:48px;padding:0 22px}
+  .btn--line:hover{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn--line:hover .arrow{transform:none}
+  .btn--sm{height:42px;padding:0 20px;font-size:14px}
+  .btn--full{width:100%}
+
+  /* ---------- Header ---------- */
+  .topbar{background:var(--dark);color:#E7EAEE}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:38px}
+  .topbar .status{color:#C3C9D0;font-size:11px}
+  .topbar .note{font:500 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#9DA5AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr{position:sticky;top:0;z-index:50}
+  .hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:#F5F6F8E6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .hdr-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 17px/1 var(--display);letter-spacing:.01em}
+  .brand-name{font:600 22px/1 var(--display);letter-spacing:.005em;text-transform:uppercase}
+  .brand-sub{display:block;margin-top:5px;font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .nav{display:flex;align-items:center;gap:2px}
+  .nav__link{display:inline-flex;align-items:center;padding:8px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s ease-out,color .2s ease-out}
+  .nav__link:hover{background:var(--paper2);color:var(--ink)}
+  .header-right{display:flex;align-items:center;gap:18px}
+  .header-phone{display:flex;flex-direction:column;gap:2px;text-align:right}
+  .header-phone a{font:600 17px/1.15 var(--display);letter-spacing:.005em;transition:color .2s ease-out}
+  .header-phone a:hover{color:var(--red)}
+  .header-phone span{font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:clamp(36px,5vw,72px) 0 clamp(40px,5vw,64px)}
+  .hero .grid-paper{position:absolute;inset:0;opacity:.55;pointer-events:none;-webkit-mask:radial-gradient(70% 80% at 78% 40%,#000 20%,#0000 75%);mask:radial-gradient(70% 80% at 78% 40%,#000 20%,#0000 75%)}
+  .hero__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(32px,5vw,72px)}
+  .hero h1{font:600 clamp(40px,5vw,72px)/1.02 var(--display);letter-spacing:.005em;text-wrap:balance;margin:20px 0 22px}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero__lead{font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink2);max-width:54ch}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;position:relative;z-index:1}
+  .chips a{padding:5px 11px;border-radius:999px;background:#1113160F;color:var(--ink2);font-size:13.5px;transition:background .2s ease-out,color .2s ease-out}
+  .chips a:hover{background:var(--dark);color:#fff}
+  .hero-visual{position:relative}
+  .hero-photo{position:relative;height:480px;margin:0;border-radius:var(--r);overflow:hidden;background:var(--paper2);box-shadow:0 30px 60px -20px #1112144D}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+  .hero-photo figcaption{position:absolute;left:18px;right:18px;bottom:18px;padding:10px 13px;background:#111214D9;border-radius:10px;color:#fff;font:500 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  .hero-offer{position:absolute;left:-24px;bottom:24px;display:grid;gap:3px;min-width:220px;padding:16px 18px;border-radius:14px;background:var(--red);color:#fff;box-shadow:0 20px 35px -18px #11121480}
+  .hero-offer .label{color:#FFFFFFB3}
+  .hero-offer strong{font:600 28px/1 var(--display);letter-spacing:.005em}
+  .hero-offer>span:last-child{font-size:12px;color:#FFFFFFD9}
+  .hero__meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line2);font:500 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+  .hero__meta i{font-style:normal;color:var(--red)}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:clamp(36px,5vw,64px);background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .fact{background:var(--card);padding:20px 18px}
+  .fact b{display:block;font:600 clamp(22px,2.2vw,30px)/1.1 var(--display);letter-spacing:.005em;font-variant-numeric:tabular-nums}
+  .fact span{display:block;margin-top:7px;font:500 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+
+  /* ---------- Work-order ticket ---------- */
+  .ticket{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:26px;box-shadow:0 30px 60px -20px #1112144D}
+  .ticket__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px dashed var(--line2)}
+  .ticket__stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--redbg);color:var(--red);font:600 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  .ticket__stamp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .ticket__title{margin:18px 0 14px;font:600 clamp(22px,2.2vw,30px)/1.15 var(--display);letter-spacing:.005em}
+  .ticket__rows{display:grid;gap:0;border-top:1px solid var(--line)}
+  .ticket__row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .ticket__row span{color:var(--ink2)}
+  .ticket__row b{font:600 14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+  .ticket__row--muted b{color:var(--ink3);font-weight:500}
+  .ticket__pending{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;background:var(--paper);font-size:13.5px;color:var(--ink2)}
+  .ticket__total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
+  .ticket__total span{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .ticket__total b{font:600 28px/1 var(--display);letter-spacing:.005em;font-variant-numeric:tabular-nums}
+  .ticket__note{margin-top:14px;font:500 11px/1.5 var(--mono);color:var(--ink3)}
+
+  /* ---------- Sections ---------- */
+  .sec{padding:clamp(64px,8vw,112px) 0}
+  .sec--tight{padding-bottom:0}
+  .sec--dark{background:var(--dark);color:#F2F4F7}
+  .sec--dark .label{color:#FFFFFF80}
+  .sec--dark .label b{color:var(--red2)}
+  .sec__head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px 40px;margin-bottom:clamp(28px,4vw,48px)}
+  .sec__head h2{font:600 clamp(28px,3.4vw,46px)/1.06 var(--display);letter-spacing:.005em;text-wrap:balance;max-width:22ch;margin-top:14px}
+  .sec__head p{max-width:60ch;color:var(--ink2);font-size:15px;line-height:1.6}
+  .sec--dark .sec__head p{color:#BAC1CB}
+  .sec__aside{max-width:340px;text-align:right;font-size:14px;color:var(--ink3);line-height:1.6}
+
+  /* ---------- Price table ---------- */
+  .price-list{border-top:1px solid var(--line2)}
+  .price__row{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 180px 40px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid var(--line2);transition:background .25s ease-out}
+  .price__row::before{content:"";position:absolute;inset:0 calc(var(--gut)*-.5);z-index:-1;border-radius:14px;background:var(--card);opacity:0;transition:opacity .2s ease-out}
+  .price__row:hover::before{opacity:1}
+  .price__title{font:600 clamp(19px,1.9vw,25px)/1.15 var(--display);letter-spacing:.005em}
+  .price__desc{font-size:14px;color:var(--ink2);line-height:1.55;max-width:52ch}
+  .price{font:600 20px/1.2 var(--mono);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price small{font-size:.62em;font-weight:500;color:var(--ink3);letter-spacing:0;margin-right:6px}
+  .price__arrow{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2);display:grid;place-items:center;color:var(--ink2);font-size:17px;transition:background .2s ease-out,color .2s ease-out,transform .2s ease-out}
+  .price__row:hover .price__arrow{background:var(--red);color:#fff;box-shadow:none;transform:translateX(3px)}
+  .price__note{margin-top:18px;font:500 11px/1.5 var(--mono);color:var(--ink3)}
+
+  /* ---------- Service photo + catalog ---------- */
+  .svc{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,3.5vw,56px);align-items:start}
+  .works{background:var(--card);border-radius:var(--r);padding:24px 28px}
+  .works__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+  .works__head h2{font:600 22px/1.2 var(--display);letter-spacing:.005em}
+  .works__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+  .works__item{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .works__item a{color:var(--ink2);transition:color .2s ease-out}
+  .works__item a:hover{color:var(--red)}
+  .works__item b{font:600 13px/1.3 var(--mono);color:var(--ink3);white-space:nowrap}
+  .svc-photo{height:100%;min-height:380px;border-radius:var(--r);overflow:hidden;background:var(--paper2)}
+  .svc-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+
+  /* ---------- Promo coupons ---------- */
+  .coupons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .coupon{--notch:13px;--cut:132px;position:relative;background:var(--card);border-radius:var(--r);padding:24px;min-height:220px;overflow:hidden;-webkit-mask:radial-gradient(circle var(--notch) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--notch) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;transition:transform .3s ease-out}
+  .coupon:hover{transform:translateY(-4px)}
+  .coupon--hot{background:var(--red);color:#fff}
+  .coupon--ink{background:var(--dark2);color:#fff}
+  .coupon__val{font:600 34px/1 var(--display);letter-spacing:.005em;margin:16px 0 10px}
+  .coupon__val s{font:500 12px/1.3 var(--mono);color:var(--ink3);display:block;margin-bottom:8px;text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
+  .coupon--hot .coupon__val s,.coupon--ink .coupon__val s{color:#FFFC}
+  .coupon p{font-size:14px;line-height:1.55;color:var(--ink2)}
+  .coupon--hot p,.coupon--ink p{color:#FFFC}
+  .coupon__link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:600 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+  .coupon--hot .coupon__link,.coupon--ink .coupon__link{color:#fff}
+  .coupon__link span{transition:transform .2s ease-out}
+  .coupon:hover .coupon__link span{transform:translateX(4px)}
+
+  /* ---------- Process + perks ---------- */
+  .process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--dline);border:1px solid var(--dline);border-radius:var(--r);overflow:hidden}
+  .step{background:var(--dark2);padding:24px 20px;transition:background .25s ease-out}
+  .step:hover{background:#24282E}
+  .step h3{font:600 19px/1.2 var(--display);letter-spacing:.005em;margin:14px 0 10px}
+  .step p{font-size:13.5px;line-height:1.55;color:#BAC1CB}
+  .step__time{display:inline-block;margin-top:16px;padding:5px 10px;border-radius:999px;background:#FFFFFF14;font:500 10px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#D6DDE5}
+  .perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--dline);border:1px solid var(--dline);border-radius:var(--r);overflow:hidden;margin-top:clamp(40px,5vw,72px)}
+  .perk{background:var(--dark2);padding:24px}
+  .perk b{display:block;font:600 26px/1.1 var(--display);letter-spacing:.005em;color:var(--red2)}
+  .perk h3{font:600 18px/1.25 var(--display);letter-spacing:.005em;margin:10px 0 8px}
+  .perk p{font-size:13.5px;line-height:1.55;color:#BAC1CB}
+
+  /* ---------- Reviews ---------- */
+  .reviews{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:transform .3s ease-out,box-shadow .3s ease-out}
+  .review:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px #1112144D}
+  .review--lead{background:var(--paper2)}
+  .stars{color:var(--red);font-size:16px;letter-spacing:3px}
+  .review q{display:block;margin:16px 0 20px;font-size:15px;line-height:1.6;quotes:"«" "»"}
+  .review--lead q{font:500 clamp(17px,1.6vw,21px)/1.5 var(--display);letter-spacing:.005em}
+  .review-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+  .review-name{display:block;font-weight:600;font-size:13.5px}
+  .review-car{display:block;margin-top:3px;font:500 11px/1.3 var(--mono);color:var(--ink3)}
+  .review-tag{font:600 10px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--red);text-align:right;white-space:nowrap}
+  .rating{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 22px;margin-bottom:24px}
+  .rating b{font:600 42px/1 var(--display);letter-spacing:.005em;font-variant-numeric:tabular-nums}
+
+  /* ---------- Open workshop ---------- */
+  .open{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .open-photo{height:420px;border-radius:var(--r);overflow:hidden;background:var(--paper2)}
+  .open-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+  .open h2{font:600 clamp(28px,3.4vw,46px)/1.06 var(--display);letter-spacing:.005em;text-wrap:balance;margin:14px 0 18px}
+  .open p{font-size:15px;line-height:1.6;color:var(--ink2);max-width:52ch}
+  .open-list{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line2)}
+  .open-item{padding:14px 0;border-bottom:1px solid var(--line2);font-size:14.5px;color:var(--ink2)}
+  .open-item b{color:var(--ink);font-weight:600}
+
+  /* ---------- Forms ---------- */
+  .order{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .order__info{display:grid;gap:0;align-content:start;border-top:1px solid var(--line2)}
+  .contact-row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line2)}
+  .contact-row dt{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .contact-row dd{margin:0;font-size:14.5px;font-weight:600}
+  .contact-row dd a{transition:color .2s ease-out}
+  .contact-row dd a:hover{color:var(--red)}
+  .order__form{background:var(--card);border-radius:var(--r);padding:32px}
+  .order__form h3{font:600 26px/1.1 var(--display);letter-spacing:.005em;margin-bottom:8px}
+  .order__form .lead-sub{font-size:14px;line-height:1.55;color:var(--ink2);margin-bottom:22px}
+  .form{display:grid;gap:14px}
+  .form .lead{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:grid;gap:6px}
+  .field label{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .field input,.field select,.field textarea{width:100%;background:var(--paper);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink);transition:border-color .2s ease-out,box-shadow .2s ease-out}
+  .field input::placeholder,.field textarea::placeholder{color:#7B818B}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}
+  .field textarea{resize:vertical;min-height:98px}
+  .field--select{position:relative}
+  .field--select::after{content:"";position:absolute;right:16px;bottom:18px;width:7px;height:7px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);pointer-events:none}
+  .field--select select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+  .consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.5;color:var(--ink3)}
+  .consent input{margin:3px 0 0;accent-color:var(--red);flex:0 0 auto}
+  .form-success{border:1px solid var(--red);background:var(--redbg);border-radius:14px;padding:26px}
+  .form-success .ok{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;margin-bottom:16px}
+  .form-success h3{font:600 22px/1.2 var(--display);letter-spacing:.005em;margin-bottom:8px}
+  .form-success p{font-size:14px;line-height:1.6;color:var(--ink2);margin-bottom:18px}
+
+  /* ---------- Footer ---------- */
+  .footer{background:var(--dark);color:#E7EAEE;padding:56px 0 0}
+  .footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:36px;padding-bottom:42px}
+  .footer .brand-sub{color:#9DA5AE}
+  .footer-brand p{margin-top:18px;max-width:300px;color:#9DA5AE;font-size:13.5px;line-height:1.6}
+  .footer h4{margin:0 0 16px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8FA2C4}
+  .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .footer ul a{font-size:14px;color:#D5DBE2;transition:color .2s ease-out}
+  .footer ul a:hover{color:var(--red2)}
+  .footer-bottom{border-top:1px solid var(--dline);padding:18px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#9DA5AE}
+  .footer-bottom a{transition:color .2s ease-out}
+  .footer-bottom a:hover{color:var(--red2)}
+
+  /* ---------- Scroll reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .4s ease-out,transform .4s ease-out;transition-delay:var(--d,0s);will-change:opacity,transform}
+  .js .reveal.is-visible{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (width<=1180px){
+    .nav{display:none}
+    .price__row{grid-template-columns:minmax(0,1fr) 150px 36px;gap:18px}
+    .process{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (width<=1100px){
+    .hero__grid{grid-template-columns:1fr;gap:36px}
+    .ticket{max-width:620px}
+    .hero-photo{height:390px}
+    .hero-offer{left:18px;bottom:18px}
+    .svc,.open,.order{grid-template-columns:1fr;gap:28px}
+    .svc-photo{min-height:320px;height:320px}
+    .open-photo{height:340px}
+    .footer-grid{grid-template-columns:1.6fr 1fr 1fr}
+  }
+  @media (width<=900px){
+    :root{--r:16px}
+    .sec{padding:64px 0}
+    .sec__head{grid-template-columns:1fr;gap:12px}
+    .sec__aside{text-align:left;max-width:60ch}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .coupons{grid-template-columns:1fr 1fr}
+    .coupon:last-child{grid-column:1/-1}
+    .perks{grid-template-columns:repeat(2,1fr)}
+    .reviews{grid-template-columns:1fr 1fr}
+    .review--lead{grid-column:1/-1}
+    .works__grid{grid-template-columns:1fr}
+    .price__row{grid-template-columns:minmax(0,1fr) 150px 36px;gap:14px}
+    .price__desc{grid-column:1/-1;grid-row:2}
+    .price{grid-column:2;grid-row:1;text-align:right}
+    .price__arrow{grid-column:3;grid-row:1}
+  }
+  @media (width<=720px){
+    .header-phone,.topbar .note{display:none}
+    .hdr-inner{min-height:64px}
+    .brand-mark{width:36px;height:36px;border-radius:10px;font-size:15px}
+    .brand-name{font-size:19px}
+    .brand-sub{font-size:8.5px}
+    .btn{height:48px;padding:0 20px;font-size:14px}
+    .btn--sm{height:40px;padding:0 16px;font-size:13px}
+    .hero{padding:36px 0 44px}
+    .hero h1{font-size:clamp(32px,8vw,44px)}
+    .hero__actions .btn{width:100%}
+    .hero-photo{height:290px}
+    .hero-offer{position:relative;left:auto;bottom:auto;margin-top:-14px;max-width:260px}
+    .facts{grid-template-columns:1fr 1fr}
+    .fact{padding:16px}
+    .ticket{padding:20px}
+    .process,.perks,.coupons,.reviews{grid-template-columns:1fr}
+    .coupon:last-child,.review--lead{grid-column:auto}
+    .price__row{grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+    .price__desc{grid-column:1/-1;grid-row:2}
+    .price{grid-column:2;grid-row:1;text-align:right;font-size:17px}
+    .price__arrow{display:none}
+    .order__form{padding:22px}
+    .form .lead{grid-template-columns:1fr}
+    .contact-row{grid-template-columns:1fr;gap:4px}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+    .footer-brand{grid-column:1/-1}
+  }
+  @media (width<=420px){
+    .header-right{gap:8px}
+    .btn--sm{padding:0 12px}
+    .facts{grid-template-columns:1fr}
+    .open-photo{height:260px}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-brand{grid-column:auto}
+    .footer-bottom{flex-direction:column}
+    .ticket__row{grid-template-columns:1fr auto;font-size:13.5px}
+    .rating b{font-size:36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<!-- Demo content: replace phone, address, email, prices and reviews with real business data. Forms are front-end only - connect a CRM endpoint before launch. -->
+<!-- External photos are hotlinked from public web pages. Confirm usage rights or replace with licensed brand photos before production. -->
+<a class="skip" href="#main">К содержимому</a>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="status"><i aria-hidden="true"></i> Открыты сегодня до 21:00</span>
+    <p class="note">Москва, ул. Индустриальная, 12 / ежедневно с 2014 года</p>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-inner">
+    <a class="brand" href="#top" aria-label="ГАРАЖ 12 - на главную">
+      <span class="brand-mark" aria-hidden="true">G12</span>
+      <span><span class="brand-name">Гараж 12</span><span class="brand-sub">Независимый автосервис</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="#services">Услуги и цены</a>
+      <a class="nav__link" href="#open">О сервисе</a>
+      <a class="nav__link" href="#reviews">Отзывы</a>
+      <a class="nav__link" href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-right">
+      <div class="header-phone"><a href="tel:+74951200912">+7 (495) 120-09-12</a><span>Ежедневно 08:00-21:00</span></div>
+      <a class="btn btn--sm" href="#lead">Записаться <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div id="main"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="grid-paper" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <div class="label reveal"><b>ГАРАЖ 12</b> / независимый сервис / Москва</div>
+          <h1 class="reveal" style="--d:.05s">Диагностика<br><em>без догадок.</em><br>Ремонт без сюрпризов.</h1>
+          <p class="hero__lead reveal" style="--d:.1s">Сначала находим причину, затем показываем смету. Мастер объясняет результат простыми словами, а вы принимаете решение до начала работ.</p>
+          <div class="hero__actions reveal" style="--d:.15s">
+            <a class="btn" href="#lead" data-focus-lead>Проверить автомобиль <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="#services">Посмотреть услуги</a>
+          </div>
+          <div class="chips reveal" style="--d:.2s"><a href="#services">Двигатель</a><a href="#services">Ходовая</a><a href="#services">ТО</a><a href="#services">Электрика</a></div>
+          <div class="hero__meta reveal" style="--d:.25s"><span><i aria-hidden="true">●</i> Ул. Индустриальная, 12</span><span>Ежедневно 08:00-21:00</span><span>Смета до ремонта</span></div>
+        </div>
+
+        <aside class="hero-visual reveal" style="--d:.15s">
+          <figure class="hero-photo"><img src="https://www.campaigncnx.com/static/images/stock/mechanic-checking-engine-repair-shop.jpg?v=9b71b74a1392" alt="Мастер проверяет двигатель автомобиля в боксе автосервиса" width="1600" height="900" fetchpriority="high"><figcaption>Открытый цех / можно наблюдать лично</figcaption></figure>
+          <div class="hero-offer"><span class="label">Сегодня в сервисе</span><strong>Диагностика 0 ₽</strong><span>при ремонте от 5 000 ₽</span></div>
+        </aside>
+      </div>
+
+      <div class="facts reveal">
+        <div class="fact"><b>2014</b><span>Год открытия</span></div>
+        <div class="fact"><b>200+</b><span>Видов работ</span></div>
+        <div class="fact"><b>до 24 мес.</b><span>Гарантия</span></div>
+        <div class="fact"><b>4,9</b><span>Оценка клиентов</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES / PRICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><div class="label"><b>Популярные работы</b> и цены</div><h2>Стоимость видна заранее</h2><p>Цена названа до начала работ. Смету фиксируем в заказ-наряде и не меняем без согласования.</p></div>
+        <p class="sec__aside">Все услуги и цены указываем по факту осмотра. Примерные суммы не являются публичной офертой.</p>
+      </div>
+
+      <div class="price-list">
+        <article class="price__row reveal" style="--d:.05s">
+          <div><h3 class="price__title">Компьютерная диагностика</h3><p class="price__desc">Считываем ошибки ЭБУ и параметры в реальном времени, выдаём распечатку с выводами.</p></div>
+          <div class="price"><small>от</small>1 500 ₽</div><a class="price__arrow" href="#lead" aria-label="Записаться на диагностику">→</a>
+        </article>
+        <article class="price__row reveal" style="--d:.1s">
+          <div><h3 class="price__title">Замена масла и фильтров</h3><p class="price__desc">Плановое ТО по регламенту: масло, фильтры, свечи, тормозная жидкость.</p></div>
+          <div class="price"><small>от</small>2 900 ₽</div><a class="price__arrow" href="#lead" aria-label="Записаться на ТО">→</a>
+        </article>
+        <article class="price__row reveal" style="--d:.15s">
+          <div><h3 class="price__title">Ремонт двигателя и КПП</h3><p class="price__desc">От замены ремня ГРМ до капитального ремонта. Дефектовка до согласования сметы.</p></div>
+          <div class="price"><small>от</small>3 500 ₽</div><a class="price__arrow" href="#lead" aria-label="Записаться на ремонт двигателя">→</a>
+        </article>
+        <article class="price__row reveal" style="--d:.2s">
+          <div><h3 class="price__title">Ходовая и тормоза</h3><p class="price__desc">Стойки, рычаги, сайлентблоки, диски и суппорта. Проверка углов установки колёс.</p></div>
+          <div class="price"><small>от</small>2 200 ₽</div><a class="price__arrow" href="#lead" aria-label="Записаться на ремонт ходовой">→</a>
+        </article>
+      </div>
+      <p class="price__note">Указанные цены ориентировочные. Точную стоимость назовём в смете после осмотра автомобиля.</p>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><div class="label"><b>Более 200 видов работ</b> по ремонту и обслуживанию</div><h2>Всё в одном цехе</h2></div>
+        <a class="btn btn--line" href="#contacts">Смотреть все услуги <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="svc">
+        <div class="works reveal">
+          <div class="works__head"><h2>Основные направления</h2><span class="label">Примеры цен</span></div>
+          <div class="works__grid">
+            <div class="works__item"><a href="#lead">Диагностика двигателя</a><b>от 1 500 ₽</b></div>
+            <div class="works__item"><a href="#lead">Замена сцепления</a><b>от 6 500 ₽</b></div>
+            <div class="works__item"><a href="#lead">Ремонт ГРМ</a><b>от 4 200 ₽</b></div>
+            <div class="works__item"><a href="#lead">Промывка форсунок</a><b>от 2 400 ₽</b></div>
+            <div class="works__item"><a href="#lead">Сход-развал</a><b>от 2 100 ₽</b></div>
+            <div class="works__item"><a href="#lead">Замена колодок</a><b>от 1 400 ₽</b></div>
+            <div class="works__item"><a href="#lead">Ремонт подвески</a><b>от 2 200 ₽</b></div>
+            <div class="works__item"><a href="#lead">Электрика и датчики</a><b>от 1 800 ₽</b></div>
+          </div>
+        </div>
+        <figure class="svc-photo reveal" style="--d:.1s"><img src="https://www.steffysgarage.com/wp-content/uploads/2021/06/car-repair-shop-near-york-and-lancaster-pa.jpg" alt="Ремонтный бокс с подъёмниками и автомобилями" width="1920" height="988" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN WORKSHOP + PROMOS -->
+  <section class="sec" id="open">
+    <div class="wrap">
+      <div class="open">
+        <figure class="open-photo reveal"><img src="https://www.campaigncnx.com/static/images/stock/mechanic-checking-engine-repair-shop.jpg?v=9b71b74a1392" alt="Мастер проверяет двигатель автомобиля в боксе автосервиса" width="1600" height="900" loading="lazy"></figure>
+        <div class="reveal" style="--d:.1s">
+          <div class="label"><b>Открытый цех</b> / можно наблюдать лично</div>
+          <h2>За ремонтом можно наблюдать лично</h2>
+          <p>Показываем снятые детали, результаты замеров и каждый этап работ. Мастер объясняет, что делает и почему это нужно.</p>
+          <div class="open-list">
+            <div class="open-item"><b>Фото и видео дефектовки</b> перед согласованием сметы</div>
+            <div class="open-item"><b>Доступ к автомобилю</b> во время работ по договорённости</div>
+            <div class="open-item"><b>Протокол работ</b> и заказ-наряд на руки</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec__head reveal" style="margin-top:clamp(56px,7vw,96px)">
+        <div><div class="label"><b>Акции и скидки</b></div><h2>Выгодно приехать сейчас</h2></div>
+      </div>
+      <div class="coupons">
+        <article class="coupon coupon--hot reveal" style="--d:.05s">
+          <div class="label" style="color:#FFFC">Главное предложение</div>
+          <div class="coupon__val"><s>Диагностика</s>0 ₽</div>
+          <p>Бесплатная компьютерная диагностика при ремонте от 5 000 ₽.</p>
+          <a class="coupon__link" href="#lead">Записаться по акции <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="coupon reveal" style="--d:.1s">
+          <div class="label"><b>Плановое ТО</b></div>
+          <div class="coupon__val"><s>Комплекс</s>от 2 900 ₽</div>
+          <p>Масло, фильтры и проверка основных узлов по регламенту производителя.</p>
+          <a class="coupon__link" href="#contacts">Подробнее <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="coupon coupon--ink reveal" style="--d:.15s">
+          <div class="label" style="color:#FFFC">После ремонта</div>
+          <div class="coupon__val"><s>Гарантия</s>до 24 мес.</div>
+          <p>Письменная гарантия на работы и установленные запчасти.</p>
+          <a class="coupon__link" href="#contacts">Условия <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec sec--dark" id="steps">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><div class="label"><b>Каждый шаг мастера</b> в протоколе</div><h2>Прозрачный порядок работ</h2><p>Вы на связи на каждом этапе и точно знаете, за что платите. Ремонт начинается только после согласования сметы.</p></div>
+      </div>
+      <div class="process">
+        <article class="step reveal" style="--d:.05s"><div class="label" style="color:#FFA36A">Заявка</div><h3>Заявка</h3><p>Оставляете телефон. Уточняем симптомы и подбираем время визита.</p><span class="step__time">5 минут</span></article>
+        <article class="step reveal" style="--d:.1s"><div class="label" style="color:#FFA36A">Осмотр</div><h3>Диагностика</h3><p>Подключаем сканер, проводим осмотр и дефектовку. По акции бесплатно при ремонте от 5 000 ₽.</p><span class="step__time">40-60 минут</span></article>
+        <article class="step reveal" style="--d:.15s"><div class="label" style="color:#FFA36A">Согласование</div><h3>Смета</h3><p>Формируем перечень работ и запчастей, называем итоговую сумму.</p><span class="step__time">10 минут</span></article>
+        <article class="step reveal" style="--d:.2s"><div class="label" style="color:#FFA36A">Цех</div><h3>Ремонт</h3><p>Выполняем согласованные работы и фиксируем каждый этап в протоколе.</p><span class="step__time">1-2 дня</span></article>
+        <article class="step reveal" style="--d:.25s"><div class="label" style="color:#FFA36A">Выдача</div><h3>Проверка и выдача</h3><p>Проверяем автомобиль на ходу, выдаём заказ-наряд и гарантию.</p><span class="step__time">30 минут</span></article>
+      </div>
+      <div class="perks">
+        <article class="perk reveal"><b>12 постов</b><h3>Без очереди</h3><p>Большинство типовых работ закрываем в день обращения по предварительной записи.</p></article>
+        <article class="perk reveal" style="--d:.1s"><b>24 мес.</b><h3>Гарантия письменно</h3><p>Условия прописаны в заказ-наряде без мелкого шрифта и устных оговорок.</p></article>
+        <article class="perk reveal" style="--d:.2s"><b>По замерам</b><h3>Без догадок</h3><p>Дилерские сканеры, 3D-стенд сход-развала и стенд проверки форсунок.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><div class="label"><b>Всё рассказывают и показывают</b></div><h2>Отзывы клиентов</h2></div>
+        <a class="btn btn--line" href="#contacts">Оставить отзыв <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="rating reveal"><b>4.9</b><span class="stars" aria-label="5 из 5">★★★★★</span><span class="label">312 отзывов / Яндекс, Google, 2ГИС</span><span class="status"><i aria-hidden="true"></i> 96% рекомендуют</span></div>
+      <div class="reviews">
+        <article class="review review--lead reveal" style="--d:.05s"><div class="stars" aria-label="5 из 5">★★★★★</div><q>Загорелся Check Engine, в другом сервисе предложили менять катализатор. Здесь показали распечатку, оказался датчик. Починили за час, диагностику не взяли.</q><div class="review-foot"><div><span class="review-name">Алексей К.</span><span class="review-car">Volkswagen Tiguan</span></div><span class="review-tag">Диагностика</span></div></article>
+        <article class="review reveal" style="--d:.1s"><div class="stars" aria-label="5 из 5">★★★★★</div><q>Приехала на ТО, всё разложили по чеку: что меняем, а что ещё походит. Машину отдали в тот же вечер.</q><div class="review-foot"><div><span class="review-name">Марина С.</span><span class="review-car">Toyota Camry</span></div><span class="review-tag">Плановое ТО</span></div></article>
+        <article class="review reveal" style="--d:.15s"><div class="stars" aria-label="5 из 5">★★★★★</div><q>Дефектовку провели при мне, прислали фото деталей, цена не выросла ни на рубль. Гарантию выдали письменно.</q><div class="review-foot"><div><span class="review-name">Дмитрий П.</span><span class="review-car">BMW 3 Series</span></div><span class="review-tag">Ходовая</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="sec" id="contacts">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><div class="label"><b>Как проехать</b> и записаться</div><h2>Записаться на сервис</h2><p>Оставьте заявку или позвоните. Ответим в рабочее время и подберём удобный слот.</p></div>
+      </div>
+      <div class="order">
+        <div class="order__info reveal">
+          <div class="contact-row"><dt>Адрес</dt><dd>г. Москва, ул. Индустриальная, 12, стр. 3</dd></div>
+          <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:+74951200912">+7 (495) 120-09-12</a></dd></div>
+          <div class="contact-row"><dt>E-mail</dt><dd><a href="mailto:service@garage12.ru">service@garage12.ru</a></dd></div>
+          <div class="contact-row"><dt>Режим работы</dt><dd>Ежедневно, 08:00-21:00</dd></div>
+          <div class="contact-row"><dt>Приём</dt><dd>Без записи при свободном посту</dd></div>
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn--line btn--sm" href="tel:+74951200912">Позвонить</a><a class="btn btn--line btn--sm" href="mailto:service@garage12.ru">Написать</a></div>
+        </div>
+        <div class="order__form reveal" style="--d:.1s">
+          <h3>Записаться на сервис</h3>
+          <p class="lead-sub">Цену назовём до начала работ.</p>
+          <form class="form" id="contactForm">
+            <div class="lead">
+              <div class="field"><label for="cName">Имя *</label><input id="cName" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required></div>
+              <div class="field"><label for="cEmail">E-mail *</label><input id="cEmail" name="email" type="email" autocomplete="email" placeholder="name@mail.ru" required></div>
+            </div>
+            <div class="field"><label for="cPhone">Телефон *</label><input id="cPhone" name="phone" type="tel" autocomplete="tel" minlength="10" maxlength="20" placeholder="+7 (999) 000-00-00" required></div>
+            <div class="field"><label for="cMessage">Что беспокоит</label><textarea id="cMessage" name="message" placeholder="Опишите задачу или укажите удобное время визита"></textarea></div>
+            <label class="consent"><input type="checkbox" required> Даю согласие на обработку персональных данных</label>
+            <button class="btn btn--full" type="submit">Записаться <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+          <div class="form-success" id="contactSuccess" hidden>
+            <div class="ok" aria-hidden="true">✓</div><h3>Заявка принята</h3><p>Ответим на указанный e-mail или перезвоним в течение 15 минут.</p>
+            <button class="btn btn--line" type="button" data-reset>Отправить ещё одну</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD -->
+  <section class="sec sec--tight" aria-label="Онлайн-запись на диагностику">
+    <div class="wrap">
+      <div class="sec__head reveal"><div><div class="label"><b>Онлайн-запись</b></div><h2>Бесплатная диагностика</h2></div></div>
+      <div class="order">
+        <div class="reveal">
+          <figure class="open-photo" style="height:330px"><img src="https://static.vecteezy.com/system/resources/thumbnails/043/993/218/small_2x/auto-mechanic-at-work-free-photo.jpg" alt="Механик проверяет узлы двигателя под открытым капотом" width="1063" height="700" loading="lazy"></figure>
+          <p style="margin-top:20px;max-width:52ch;color:var(--ink2);font-size:15px;line-height:1.6">Перезвоним в течение 15 минут, уточним симптомы и назовём срок. Диагностика бесплатна при ремонте от 5 000 ₽.</p>
+        </div>
+        <div class="order__form reveal" style="--d:.1s" id="lead">
+          <h3>Заявка на диагностику</h3>
+          <p class="lead-sub">Укажите телефон и автомобиль - подготовим пост к вашему визиту.</p>
+          <form class="form" id="leadForm">
+            <div class="field"><label for="leadName">Имя *</label><input id="leadName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+            <div class="field"><label for="leadPhone">Телефон *</label><input id="leadPhone" name="phone" type="tel" autocomplete="tel" minlength="10" maxlength="20" placeholder="+7 (999) 000-00-00" required></div>
+            <div class="field"><label for="leadCar">Марка и модель авто</label><input id="leadCar" name="car" type="text" placeholder="Например, Volkswagen Tiguan"></div>
+            <div class="field field--select">
+              <label for="leadService">Что беспокоит</label>
+              <select id="leadService" name="service">
+                <option value="diagnostics" selected>Не знаю - нужна диагностика</option>
+                <option value="engine">Двигатель / КПП</option>
+                <option value="to">Плановое ТО</option>
+                <option value="chassis">Ходовая / тормоза</option>
+                <option value="electric">Электрика</option>
+              </select>
+            </div>
+            <label class="consent"><input type="checkbox" required> Даю согласие на обработку персональных данных</label>
+            <button class="btn btn--full" type="submit">Записаться по акции <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+          <div class="form-success" id="leadSuccess" hidden>
+            <div class="ok" aria-hidden="true">✓</div><h3>Заявка принята</h3><p>Мы перезвоним в течение 15 минут и подберём удобное время визита.</p>
+            <button class="btn btn--line" type="button" data-reset>Отправить ещё одну</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="ГАРАЖ 12 - на главную"><span class="brand-mark" aria-hidden="true">G12</span><span><span class="brand-name">Гараж 12</span><span class="brand-sub">Независимый автосервис</span></span></a>
+        <p>Диагностика, ремонт и обслуживание легковых автомобилей. Точная смета до начала работ, письменная гарантия после.</p>
+      </div>
+      <div><h4>Услуги</h4><ul><li><a href="#services">Диагностика</a></li><li><a href="#services">Двигатель и КПП</a></li><li><a href="#services">Плановое ТО</a></li><li><a href="#services">Ходовая и тормоза</a></li></ul></div>
+      <div><h4>Навигация</h4><ul><li><a href="#open">О сервисе</a></li><li><a href="#steps">Как мы работаем</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+      <div><h4>Контакты</h4><ul><li><a href="tel:+74951200912">+7 (495) 120-09-12</a></li><li><a href="mailto:service@garage12.ru">service@garage12.ru</a></li><li><a href="#contacts">Москва, ул. Индустриальная, 12</a></li><li><a href="#contacts">Ежедневно 08:00-21:00</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> ГАРАЖ 12. Все права защищены.</span><span><a href="#">Политика конфиденциальности</a> / <a href="#top">Наверх ↑</a></span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* Move focus into the lead form after the anchor jump */
+  document.querySelectorAll('[data-focus-lead]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      window.setTimeout(function(){
+        var el = document.getElementById('leadName');
+        if (el && !el.closest('[hidden]')) el.focus({ preventScroll: true });
+      }, 520);
+    });
+  });
+
+  /* Demo forms: connect a CRM endpoint before launch. */
+  function wireForm(formId, successId){
+    var form = document.getElementById(formId);
+    var success = document.getElementById(successId);
+    if (!form || !success) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      form.hidden = true;
+      success.hidden = false;
+    });
+    var reset = success.querySelector('[data-reset]');
+    if (reset) reset.addEventListener('click', function(){
+      form.reset();
+      form.hidden = false;
+      success.hidden = true;
+      var first = form.querySelector('input, textarea, select');
+      if (first) first.focus({ preventScroll: true });
+    });
+  }
+  wireForm('leadForm', 'leadSuccess');
+  wireForm('contactForm', 'contactSuccess');
+
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
